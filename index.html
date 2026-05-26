@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="自己肯定感を高めるための習慣管理アプリ">
+    <meta name="theme-color" content="#6C63FF">
+    <title>自己肯定感向上サポーター</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <header>
+            <h1>🌟 自己肯定感向上サポーター</h1>
+            <p class="subtitle">毎日の小さな成功を積み重ねて、自分を好きになろう</p>
+        </header>
+
+        <!-- 初期設定画面 -->
+        <div id="setup-screen" class="screen">
+            <div class="card welcome-card">
+                <h2>ようこそ！</h2>
+                <p class="welcome-text">このアプリは、あなたの自己肯定感を高めるためのサポートツールです。</p>
+                <p class="welcome-text">「やりたいこと」を実行し、「やりたくないこと」を避けることで、自分への信頼と自信を育てていきましょう。</p>
+                <form id="setup-form">
+                    <div class="form-group">
+                        <label for="user-name">あなたの名前（ニックネーム可）:</label>
+                        <input type="text" id="user-name" placeholder="例: 太郎" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="start-date">開始日時:</label>
+                        <input type="datetime-local" id="start-date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">習慣管理を始める</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- メイン画面 -->
+        <div id="main-screen" class="screen hidden">
+            <!-- 使い方ガイド -->
+            <div class="card tip-card quick-guide">
+                <h3>📖 クイックガイド</h3>
+                <div class="quick-guide-grid">
+                    <div class="guide-item">
+                        <span class="guide-icon">✅</span>
+                        <div>
+                            <strong>やりたいこと</strong>
+                            <p>実行直後すぐに記録（10秒）</p>
+                        </div>
+                    </div>
+                    <div class="guide-item">
+                        <span class="guide-icon">🆘</span>
+                        <div>
+                            <strong>誘惑を感じたら</strong>
+                            <p>その瞬間にアプリを開く</p>
+                        </div>
+                    </div>
+                    <div class="guide-item">
+                        <span class="guide-icon">🌙</span>
+                        <div>
+                            <strong>振り返り</strong>
+                            <p>夜のリラックスタイム（5-10分）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 自己肯定感スコア -->
+            <div class="card score-card">
+                <h2>📊 今日の自己肯定感スコア</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <div class="score-value" id="daily-score">0</div>
+                        <div class="score-label">点</div>
+                    </div>
+                    <div class="score-info">
+                        <p>継続日数: <span id="total-days">0</span>日</p>
+                        <p>総合スコア: <span id="total-score">0</span>点</p>
+                    </div>
+                </div>
+                <div class="score-message" id="score-message">今日も頑張りましょう！</div>
+                <div class="score-hint">
+                    <small>💡 やりたいこと実行: +10点/回 | やりたくないこと回避: +5点/日</small>
+                </div>
+            </div>
+
+            <!-- タブ切り替え -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="positive">✅ やりたいこと</button>
+                <button class="tab-btn" data-tab="negative">🚫 やりたくないこと</button>
+                <button class="tab-btn" data-tab="reflection">📝 振り返り</button>
+                <button class="tab-btn" data-tab="stats">📈 統計</button>
+            </div>
+
+            <!-- やりたいことタブ -->
+            <div id="positive-tab" class="tab-content active">
+                <!-- 記録タイミングのヒント -->
+                <div class="card tip-card">
+                    <h3>⏰ 記録のタイミング</h3>
+                    <p class="tip-text">✨ <strong>実行直後すぐに記録！</strong>達成感が最高潮の時に記録すると、脳が「やって良かった」と強く認識します。</p>
+                    <p class="tip-text">💡 「後で記録しよう」は忘れます。行動したら<strong>10秒以内</strong>に記録しましょう！</p>
+                </div>
+
+                <div class="card action-card positive-card">
+                    <h2>💪 やりたいこと</h2>
+                    <p class="card-description">実行したら記録しましょう。自己肯定感が上がります！</p>
+                    
+                    <div class="habit-item">
+                        <div class="habit-header">
+                            <h3>🏋️ 筋トレ</h3>
+                            <span class="today-count" id="workout-today">今日: 0回</span>
+                        </div>
+                        <button class="btn btn-success habit-btn" data-habit="workout">記録する</button>
+                        <div class="habit-stats">
+                            <span>総回数: <strong id="workout-total">0</strong>回</span>
+                            <span>連続日数: <strong id="workout-streak">0</strong>日</span>
+                        </div>
+                    </div>
+
+                    <div class="habit-item">
+                        <div class="habit-header">
+                            <h3>🏃 ランニング</h3>
+                            <span class="today-count" id="running-today">今日: 0回</span>
+                        </div>
+                        <button class="btn btn-success habit-btn" data-habit="running">記録する</button>
+                        <div class="habit-stats">
+                            <span>総回数: <strong id="running-total">0</strong>回</span>
+                            <span>連続日数: <strong id="running-streak">0</strong>日</span>
+                        </div>
+                    </div>
+
+                    <div class="habit-item">
+                        <div class="habit-header">
+                            <h3>🚴 自転車</h3>
+                            <span class="today-count" id="cycling-today">今日: 0回</span>
+                        </div>
+                        <button class="btn btn-success habit-btn" data-habit="cycling">記録する</button>
+                        <div class="habit-stats">
+                            <span>総回数: <strong id="cycling-total">0</strong>回</span>
+                            <span>連続日数: <strong id="cycling-streak">0</strong>日</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ポジティブな効果 -->
+                <div class="card benefits-card">
+                    <h2>✨ これらの習慣の効果</h2>
+                    <ul class="benefits-list">
+                        <li>💪 <strong>筋トレ:</strong> 体力向上、自信の獲得、ストレス解消</li>
+                        <li>🏃 <strong>ランニング:</strong> 心肺機能向上、気分転換、達成感</li>
+                        <li>🚴 <strong>自転車:</strong> 有酸素運動、爽快感、冒険心の刺激</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- やりたくないことタブ -->
+            <div id="negative-tab" class="tab-content">
+                <!-- 記録タイミングのヒント -->
+                <div class="card tip-card">
+                    <h3>⏰ 誘惑を感じたら</h3>
+                    <p class="tip-text">🆘 <strong>誘惑を感じた瞬間にアプリを開く！</strong>「誘惑に負けそう...」ボタンで対処法を確認できます。</p>
+                    <p class="tip-text">💪 アプリを開くことで気が紛れ、継続日数を見てモチベーションが上がります。</p>
+                    <p class="tip-text">✅ 1日の終わりに「今日も避けられた」を押すと、達成感が得られます。</p>
+                </div>
+
+                <div class="card action-card negative-card">
+                    <h2>🛡️ やりたくないこと</h2>
+                    <p class="card-description">避けられた日は記録しましょう。自制心が育ちます！</p>
+                    
+                    <div class="habit-item avoid-item">
+                        <div class="habit-header">
+                            <h3>🚫 自慰行為</h3>
+                            <span class="streak-display" id="masturbation-days">0日継続中</span>
+                        </div>
+                        <div class="avoid-buttons">
+                            <button class="btn btn-success avoid-btn" data-avoid="masturbation">今日も避けられた</button>
+                            <button class="btn btn-warning temptation-btn" data-avoid="masturbation">誘惑に負けそう...</button>
+                        </div>
+                        <div class="habit-stats">
+                            <span>最長記録: <strong id="masturbation-longest">0</strong>日</span>
+                            <span>乗り越えた誘惑: <strong id="masturbation-temptations">0</strong>回</span>
+                        </div>
+                    </div>
+
+                    <div class="habit-item avoid-item">
+                        <div class="habit-header">
+                            <h3>🚭 喫煙</h3>
+                            <span class="streak-display" id="smoking-days">0日継続中</span>
+                        </div>
+                        <div class="avoid-buttons">
+                            <button class="btn btn-success avoid-btn" data-avoid="smoking">今日も避けられた</button>
+                            <button class="btn btn-warning temptation-btn" data-avoid="smoking">誘惑に負けそう...</button>
+                        </div>
+                        <div class="habit-stats">
+                            <span>最長記録: <strong id="smoking-longest">0</strong>日</span>
+                            <span>乗り越えた誘惑: <strong id="smoking-temptations">0</strong>回</span>
+                        </div>
+                    </div>
+
+                    <div class="habit-item avoid-item">
+                        <div class="habit-header">
+                            <h3>💼 業務をさぼる</h3>
+                            <span class="streak-display" id="slacking-days">0日継続中</span>
+                        </div>
+                        <div class="avoid-buttons">
+                            <button class="btn btn-success avoid-btn" data-avoid="slacking">今日も避けられた</button>
+                            <button class="btn btn-warning temptation-btn" data-avoid="slacking">誘惑に負けそう...</button>
+                        </div>
+                        <div class="habit-stats">
+                            <span>最長記録: <strong id="slacking-longest">0</strong>日</span>
+                            <span>乗り越えた誘惑: <strong id="slacking-temptations">0</strong>回</span>
+                        </div>
+                    </div>
+
+                    <div class="habit-item avoid-item">
+                        <div class="habit-header">
+                            <h3>🤥 嘘をつく</h3>
+                            <span class="streak-display" id="lying-days">0日継続中</span>
+                        </div>
+                        <div class="avoid-buttons">
+                            <button class="btn btn-success avoid-btn" data-avoid="lying">今日も避けられた</button>
+                            <button class="btn btn-warning temptation-btn" data-avoid="lying">誘惑に負けそう...</button>
+                        </div>
+                        <div class="habit-stats">
+                            <span>最長記録: <strong id="lying-longest">0</strong>日</span>
+                            <span>乗り越えた誘惑: <strong id="lying-temptations">0</strong>回</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 対処法カード（非表示） -->
+                <div id="coping-card" class="card coping-card hidden">
+                    <h2>💪 誘惑対処法</h2>
+                    <p class="coping-intro">誘惑は一時的なものです。以下の方法を試してみましょう:</p>
+                    <ul class="coping-list">
+                        <li>
+                            <strong>🚶 環境を変える</strong>
+                            <p>外に出る、別の部屋に移動する、散歩に行く</p>
+                        </li>
+                        <li>
+                            <strong>💧 冷水で顔を洗う</strong>
+                            <p>冷たい水で気分をリフレッシュ</p>
+                        </li>
+                        <li>
+                            <strong>🏋️ 運動する</strong>
+                            <p>腕立て伏せ、スクワット、ストレッチなど</p>
+                        </li>
+                        <li>
+                            <strong>🧘 深呼吸</strong>
+                            <p>ゆっくり深呼吸して心を落ち着かせる（4秒吸って、7秒止めて、8秒吐く）</p>
+                        </li>
+                        <li>
+                            <strong>🎯 目標を思い出す</strong>
+                            <p>なぜこれを避けたいのか、達成したい自分を思い出す</p>
+                        </li>
+                        <li>
+                            <strong>📱 誰かに連絡する</strong>
+                            <p>信頼できる友人や家族に電話する</p>
+                        </li>
+                    </ul>
+                    <div class="coping-actions">
+                        <button class="btn btn-success" id="overcome-btn">乗り越えた！</button>
+                        <button class="btn btn-danger" id="failed-btn">負けてしまった...</button>
+                        <button class="btn btn-secondary" id="close-coping-btn">閉じる</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 振り返りタブ -->
+            <div id="reflection-tab" class="tab-content">
+                <!-- 記録タイミングのヒント -->
+                <div class="card tip-card">
+                    <h3>⏰ 振り返りのタイミング</h3>
+                    <p class="tip-text">🌙 <strong>夜のリラックスタイム（21:00-23:00）がベスト！</strong>1日を肯定的に締めくくれます。</p>
+                    <p class="tip-text">✍️ 完璧に書く必要はありません。短くてもOK、箇条書きでもOK。大切なのは小さな成功を見逃さないこと。</p>
+                    <p class="tip-text">💤 振り返りをすると、良い気分で眠れます。明日への活力になります。</p>
+                </div>
+
+                <div class="card reflection-card">
+                    <h2>📝 今日の振り返り</h2>
+                    <p class="card-description">1日の終わりに、今日の自分を振り返りましょう</p>
+                    
+                    <div class="reflection-form">
+                        <div class="form-group">
+                            <label>今日できたこと（3つまで）:</label>
+                            <textarea id="achievements" rows="3" placeholder="例: 筋トレを30分やった、仕事を最後までやり遂げた、など"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>今日感謝したいこと:</label>
+                            <textarea id="gratitude" rows="2" placeholder="例: 家族の支え、健康な体、など"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>明日の目標:</label>
+                            <textarea id="tomorrow-goal" rows="2" placeholder="例: 朝ランニングをする、など"></textarea>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="save-reflection-btn">保存する</button>
+                    </div>
+                </div>
+
+                <!-- 過去の振り返り -->
+                <div class="card past-reflections-card">
+                    <h2>📚 過去の振り返り</h2>
+                    <div id="past-reflections"></div>
+                </div>
+            </div>
+
+            <!-- 統計タブ -->
+            <div id="stats-tab" class="tab-content">
+                <!-- 総合統計 -->
+                <div class="card stats-summary-card">
+                    <h2>📊 総合統計</h2>
+                    <div class="stats-grid">
+                        <div class="stat-box positive-stat">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-value" id="positive-total">0</div>
+                            <div class="stat-label">やりたいこと実行回数</div>
+                        </div>
+                        <div class="stat-box negative-stat">
+                            <div class="stat-icon">🛡️</div>
+                            <div class="stat-value" id="negative-total">0</div>
+                            <div class="stat-label">やりたくないこと回避日数</div>
+                        </div>
+                        <div class="stat-box score-stat">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-value" id="average-score">0</div>
+                            <div class="stat-label">平均スコア</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- カレンダー -->
+                <div class="card calendar-card">
+                    <h2>📅 今月の記録</h2>
+                    <div id="calendar"></div>
+                    <div class="calendar-legend">
+                        <span><span class="legend-color positive"></span> やりたいこと実行</span>
+                        <span><span class="legend-color negative"></span> やりたくないこと回避</span>
+                        <span><span class="legend-color both"></span> 両方達成</span>
+                    </div>
+                </div>
+
+                <!-- 成長グラフ -->
+                <div class="card growth-card">
+                    <h2>📈 自己肯定感の成長</h2>
+                    <div id="growth-chart"></div>
+                </div>
+
+                <!-- 設定 -->
+                <div class="card settings-card">
+                    <h2>⚙️ 設定</h2>
+                    <p class="card-description">複数デバイスで使う場合は、エクスポート/インポート機能を活用しましょう</p>
+                    <button class="btn btn-primary" id="export-btn">📤 データをエクスポート</button>
+                    <button class="btn btn-success" id="import-btn">📥 データをインポート</button>
+                    <button class="btn btn-danger" id="reset-btn">🗑️ データをリセット</button>
+                    <div class="settings-hint">
+                        <small>💡 <strong>複数デバイスで使う:</strong> メインデバイスでエクスポート → 別デバイスでインポート</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
